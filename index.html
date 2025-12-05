@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ایده‌ساز نورا - دستیار هوشمند خلاقیت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Vazirmatn', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                50: 'var(--color-primary-50)',
+                100: 'var(--color-primary-100)',
+                200: 'var(--color-primary-200)',
+                300: 'var(--color-primary-300)',
+                400: 'var(--color-primary-400)',
+                500: 'var(--color-primary-500)',
+                600: 'var(--color-primary-600)',
+                700: 'var(--color-primary-700)',
+                800: 'var(--color-primary-800)',
+                900: 'var(--color-primary-900)',
+              },
+              stone: {
+                850: '#1c1917',
+              }
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(15px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              fadeIn: 'fadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light; 
+        
+        /* Default Theme (Warm/Orange) */
+        --color-primary-50: #fff7ed;
+        --color-primary-100: #ffedd5; 
+        --color-primary-200: #fed7aa;
+        --color-primary-300: #fdba74;
+        --color-primary-400: #fb923c;
+        --color-primary-500: #f97316;
+        --color-primary-600: #ea580c;
+        --color-primary-700: #c2410c;
+        --color-primary-800: #9a3412;
+        --color-primary-900: #7c2d12;
+      }
+
+      /* Dark Mode Overrides for Scrollbar */
+      .dark ::-webkit-scrollbar-track {
+        background: #292524; /* stone-800 */
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #44403c; /* stone-700 */
+      }
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #57534e; /* stone-600 */
+      }
+
+      [data-theme='blue'] {
+        --color-primary-50: #eff6ff;
+        --color-primary-100: #dbeafe;
+        --color-primary-200: #bfdbfe;
+        --color-primary-300: #93c5fd;
+        --color-primary-400: #60a5fa;
+        --color-primary-500: #3b82f6;
+        --color-primary-600: #2563eb;
+        --color-primary-700: #1d4ed8;
+        --color-primary-800: #1e40af;
+        --color-primary-900: #1e3a8a;
+      }
+
+      [data-theme='green'] {
+        --color-primary-50: #f0fdf4;
+        --color-primary-100: #dcfce7;
+        --color-primary-200: #bbf7d0;
+        --color-primary-300: #86efac;
+        --color-primary-400: #4ade80;
+        --color-primary-500: #22c55e;
+        --color-primary-600: #16a34a;
+        --color-primary-700: #15803d;
+        --color-primary-800: #166534;
+        --color-primary-900: #14532d;
+      }
+
+      [data-theme='purple'] {
+        --color-primary-50: #faf5ff;
+        --color-primary-100: #f3e8ff;
+        --color-primary-200: #e9d5ff;
+        --color-primary-300: #d8b4fe;
+        --color-primary-400: #c084fc;
+        --color-primary-500: #a855f7;
+        --color-primary-600: #9333ea;
+        --color-primary-700: #7e22ce;
+        --color-primary-800: #6b21a8;
+        --color-primary-900: #581c87;
+      }
+
+      body {
+        font-family: 'Vazirmatn', sans-serif;
+        background-color: var(--color-primary-100);
+        background-image: linear-gradient(to bottom, var(--color-primary-100), var(--color-primary-200));
+        min-height: 100vh;
+        color: #1c1917;
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      /* Dark Mode Body */
+      .dark body {
+        background-color: #1c1917; /* stone-900 */
+        background-image: linear-gradient(to bottom, #1c1917, #0c0a09);
+        color: #f5f5f4; /* stone-100 */
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--color-primary-100);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-primary-300);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-primary-400);
+      }
+      
+      /* Utility classes */
+      .opacity-0 { opacity: 0; }
+      .fill-mode-forwards { animation-fill-mode: forwards; }
+
+      /* Utility for staggered animation */
+      .animation-delay-100 { animation-delay: 100ms; }
+      .animation-delay-200 { animation-delay: 200ms; }
+      .animation-delay-300 { animation-delay: 300ms; }
+      .animation-delay-400 { animation-delay: 400ms; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
